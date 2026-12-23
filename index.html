@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>移動中</title></head>
+<body><p>移動しています…</p>
+<script>
+const t = new URLSearchParams(location.search).get('t');
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+if (t && uuid.test(t)) {
+  setTimeout(() => { location.href = 'hatch://thread/' + t; }, 600);
+} else {
+  document.body.innerHTML = '<p>リンクが正しくありません</p>';
+}
+</script></body></html>
